@@ -75,7 +75,7 @@ const scrollMotionTargets = [
 if (bgMusic) {
   bgMusic.src = encodeURI(musicSource);
   bgMusic.loop = true;
-  bgMusic.preload = 'auto';
+  bgMusic.preload = 'none';
 }
 
 const weddingDate = new Date('2027-01-16T09:30:00+07:00');
@@ -567,22 +567,29 @@ async function loadFirstAvailableImage(sources) {
 }
 
 async function loadDefaultAssets() {
-  const [heroSource, announcementSource, countdownSource, storyTopSource, storyBottomSource, rsvpSource, albumSources] = await Promise.all([
+  const [heroSource, announcementSource] = await Promise.all([
     loadFirstAvailableImage(assetDefaults.hero),
     loadFirstAvailableImage(assetDefaults.announcement),
-    loadFirstAvailableImage(assetDefaults.countdown),
-    loadFirstAvailableImage(assetDefaults.storyTop),
-    loadFirstAvailableImage(assetDefaults.storyBottom),
-    loadFirstAvailableImage(assetDefaults.rsvp),
-    Promise.all(albumAssetCandidates.map((candidateGroup) => loadFirstAvailableImage(candidateGroup))),
   ]);
 
   if (heroSource && !localStorage.getItem(heroStorageKey)) {
     setHeroImage(heroSource, { silent: true });
   }
 
+  if (announcementSource && !localStorage.getItem(sectionImageSlots.announcement.storageKey)) {
+    setSectionImage('announcement', announcementSource, { silent: true });
+  }
+}
+
+async function loadDeferredAssets() {
+  const [countdownSource, storyTopSource, storyBottomSource, rsvpSource] = await Promise.all([
+    loadFirstAvailableImage(assetDefaults.countdown),
+    loadFirstAvailableImage(assetDefaults.storyTop),
+    loadFirstAvailableImage(assetDefaults.storyBottom),
+    loadFirstAvailableImage(assetDefaults.rsvp),
+  ]);
+
   const defaultSourcesBySlot = {
-    announcement: announcementSource,
     countdown: countdownSource,
     storyTop: storyTopSource,
     storyBottom: storyBottomSource,
@@ -596,6 +603,12 @@ async function loadDefaultAssets() {
     if (defaultSource) {
       setSectionImage(slotName, defaultSource, { silent: true });
     }
+  }
+
+  const albumSources = [];
+  for (const candidateGroup of albumAssetCandidates) {
+    const matched = await loadFirstAvailableImage(candidateGroup);
+    if (matched) albumSources.push(matched);
   }
 
   if (galleryTrack && albumSources.length > 0) {
@@ -622,6 +635,21 @@ async function loadDefaultAssets() {
     galleryCards = [...galleryTrack.querySelectorAll('.photo-card')];
     galleryState.active = 0;
   }
+}
+
+function scheduleDeferredAssets() {
+  const run = () => {
+    void loadDeferredAssets().catch((error) => {
+      console.error('Failed to load deferred assets', error);
+    });
+  };
+
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(run, { timeout: 4000 });
+    return;
+  }
+
+  window.setTimeout(run, 1200);
 }
 
 function initScrollMotion() {
@@ -1087,4 +1115,6 @@ window.addEventListener('keydown', (event) => {
   void initBlessings().catch((error) => {
     console.error('Failed to load blessings', error);
   });
+
+  scheduleDeferredAssets();
 })();
