@@ -35,7 +35,7 @@ const rsvpApiUrl = `${apiBaseUrl}/api/rsvp`;
 const blessingWindowSize = 7;
 const blessingRotationStep = 3;
 const blessingRotationIntervalMs = 5000;
-const musicSource = './assets/Lễ Đường.flac';
+const musicSource = './assets/Váy Cưới.mp3';
 
 let blessingsState = [];
 let blessingRotationStart = 0;
