@@ -1,0 +1,8 @@
+name = "wedding-invite-clone"
+compatibility_date = "2026-12-10"
+pages_build_output_dir = "wedding-invite-clone"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "wedding_invite"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"

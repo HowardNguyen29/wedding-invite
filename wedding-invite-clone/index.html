@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>document.documentElement.classList.add('motion-ready');</script>
+  <script>if ('scrollRestoration' in history) history.scrollRestoration = 'manual';</script>
+  <title>Thiệp cưới tương tác</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page" id="page">
+    <section class="section hero" id="hero" data-section="hero">
+      <div class="heart-layer" id="heart-layer" aria-hidden="true"></div>
+      <div class="hero-photo" id="heroPhoto" aria-label="Ảnh cưới"></div>
+      <div class="hero-stage">
+        <div class="groom" aria-hidden="true"></div>
+        <div class="bride" aria-hidden="true"></div>
+        <div class="bouquet" aria-hidden="true"></div>
+        <div class="hero-couple-name" aria-hidden="true">
+          <span>Hậu</span>
+          <span class="hero-couple-heart">❤</span>
+          <span>Ngọc</span>
+        </div>
+
+        <div class="invite-text">
+          <h1>THƯ MỜI TIỆC CƯỚI</h1>
+          <div class="rule"></div>
+          <h1>LỄ VU QUY</h1>
+          <p class="time">THỨ BẢY - 11 : 00</p>
+          <p class="date">16.01.2027</p>
+          <div class="rule"></div>
+          <h1>LỄ THÀNH HÔN</h1>
+          <p class="time">CHỦ NHẬT - 11 : 00</p>
+          <p class="date">17.01.2027</p>
+        </div>
+      </div>
+
+      <input id="heroUpload" type="file" accept="image/*" hidden />
+      <input id="sectionImageUpload" type="file" accept="image/*" hidden />
+    </section>
+
+    <section class="section house" id="house" data-section="house">
+      <div class="script-rail" aria-hidden="true"><span>Nhà</span><span>Có</span><span>Hỷ</span></div>
+      <div class="panel card house-card">
+        <div class="house-copy">
+          <p class="eyebrow eyebrow-house">NHÀ TRAI</p>
+          <div class="house-line"></div>
+          <div class="house-block">
+            <p>Ông : Nguyễn Đức Tiến</p>
+            <p>Bà : Nguyễn Thị Hồng Trinh</p>
+            <p>Thành phố Hồ Chí Minh</p>
+          </div>
+
+          <p class="eyebrow eyebrow-house second">NHÀ GÁI</p>
+          <div class="house-block">
+            <p>Ông : Lê Văn Dũng</p>
+            <p>Bà : Lương Thị Hoan</p>
+            <p>Thành phố Thanh Hoá</p>
+          </div>
+        </div>
+
+        <div class="house-flag" aria-hidden="true">
+          <div class="flag-dot"></div>
+          <div class="flag-badge">囍</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section announcement" id="announcement" data-section="announcement">
+      <div class="announcement-shell">
+        <div class="announcement-card">
+          <p class="announcement-kicker">TRÂN TRỌNG BÁO TIN LỄ THÀNH HÔN CỦA</p>
+
+          <div class="announcement-names" aria-label="Tên cô dâu chú rể">
+            <p class="announcement-name">Nguyễn Trung Hậu</p>
+            <p class="announcement-amp">&amp;</p>
+            <p class="announcement-name">Lê Thị Ngọc</p>
+          </div>
+
+          <div class="announcement-photo" id="announcementPhoto">
+            <span class="announcement-placeholder">Ảnh cô dâu - chú rể sẽ được chèn vào đây</span>
+            <button class="upload-chip announcement-upload-chip" id="announcementUploadBtn" type="button">Tải ảnh</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section invite-summary" id="invite-summary" data-section="invite-summary">
+      <div class="invite-heading">THƯ MỜI THAM DỰ</div>
+
+      <article class="invite-card invite-card-bride">
+        <p class="invite-kicker">TẠI NHÀ GÁI</p>
+        <p class="invite-title">LỄ VU QUY</p>
+        <p class="invite-time">THỨ BẢY - 09:00</p>
+        <p class="invite-date">16 . 01 . 2027</p>
+        <p class="invite-lunar">Tức Ngày 09 tháng 12 năm Bính Ngọ</p>
+        <p class="invite-place">TẠI TƯ GIA NHÀ GÁI</p>
+        <p class="invite-address">212/115 ĐT5, ấp 5, xã Đông Thạnh, huyện Hóc Môn, TP.HCM</p>
+        <button class="invite-route-btn" type="button" data-map="nha-gai">Xem chỉ đường</button>
+      </article>
+
+      <article class="invite-card invite-card-groom">
+        <p class="invite-kicker">TẠI NHÀ TRAI</p>
+        <p class="invite-title">LỄ THÀNH HÔN</p>
+        <p class="invite-time">CHỦ NHẬT - 11:00</p>
+        <p class="invite-date">17 . 01 . 2027</p>
+        <p class="invite-lunar">Tức Ngày 10 tháng 12 năm Bính Ngọ</p>
+        <p class="invite-place">TẠI NHÀ HÀNG LUXURY PALACE</p>
+        <p class="invite-address">171 Nguyễn Thái Sơn, phường Hạnh Thông, TP. HCM</p>
+        <button class="invite-route-btn" type="button" data-map="nha-trai">Xem chỉ đường</button>
+      </article>
+    </section>
+
+    <section class="section calendar" id="calendar" data-section="calendar">
+      <div class="section-head compact">
+        <p class="eyebrow">LỊCH CƯỚI</p>
+        <h2>JANUARY 2027</h2>
+      </div>
+      <div class="calendar-card">
+        <div class="calendar-top">
+          <div>
+            <strong>Tháng 1</strong>
+            <span>2027</span>
+          </div>
+          <div class="calendar-legend"><span class="legend-heart"></span> Ngày tổ chức cưới</div>
+        </div>
+        <div class="weekday-row" aria-hidden="true">
+          <span>CN</span><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span>
+        </div>
+        <div class="calendar-grid" id="calendarGrid" aria-label="Lịch tháng 1 năm 2027"></div>
+      </div>
+    </section>
+
+    <section class="section countdown" id="countdown" data-section="countdown">
+      <div class="countdown-shell">
+        <div class="countdown-art" id="countdownArt">
+          <div class="countdown-overlay-card">
+            <p class="countdown-label">INVITATION</p>
+            <p class="countdown-names">Trung Hậu- Thị Ngọc</p>
+            <div class="countdown-story">
+              <p>Chúng mình gặp nhau giữa những ngày rất bình thường, để rồi chọn ở lại bên nhau thật lâu.</p>
+              <p>Từ hôm nay, tụi mình muốn viết tiếp câu chuyện ấy cùng gia đình và những người thương mến.</p>
+              <p>Vì vậy, chúng mình rất mong được đón bạn trong ngày hạnh phúc này.</p>
+            </div>
+          </div>
+          <div class="countdown-timer">
+            <div class="timer timer-story" aria-live="polite">
+              <div><strong id="days">00</strong><span>ngày</span></div>
+              <div><strong id="hours">00</strong><span>giờ</span></div>
+              <div><strong id="minutes">00</strong><span>phút</span></div>
+              <div><strong id="seconds">00</strong><span>giây</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section story" id="story" data-section="story">
+      <div class="story-shell">
+        <div class="story-panel">
+          <article class="story-photo story-photo-top" id="storyPhotoTop">
+            <span class="story-label story-label-left">Love</span>
+            <span class="story-placeholder">Nhấn để tải ảnh cưới 1</span>
+            <button class="upload-chip story-upload-chip" id="storyTopUploadBtn" type="button">Tải ảnh 1</button>
+          </article>
+
+          <article class="story-photo story-photo-bottom" id="storyPhotoBottom">
+            <span class="story-label story-label-right">You</span>
+            <span class="story-placeholder">Nhấn để tải ảnh cưới 2</span>
+            <button class="upload-chip story-upload-chip" id="storyBottomUploadBtn" type="button">Tải ảnh 2</button>
+          </article>
+
+          
+        </div>
+      </div>
+    </section>
+
+    <div class="story-afterline">
+      <p>Giờ đây, chúng mình đã về chung một nhà.</p>
+    </div>
+
+    <section class="section rsvp" id="rsvp" data-section="rsvp">
+      <div class="rsvp-shell">
+        <div class="rsvp-stage" id="rsvpArt">
+
+          <div class="rsvp-card">
+            <div class="section-head compact rsvp-head">
+              <p class="eyebrow">XÁC NHẬN</p>
+              <h2>THAM DỰ</h2>
+            </div>
+
+            <form class="rsvp-form" id="rsvpForm">
+              <label>
+                <span>Họ và tên</span>
+                <input id="guestName" type="text" placeholder="Nhập tên của bạn" />
+              </label>
+
+              <label>
+                <span>Bạn sẽ tham dự chứ?</span>
+                <div class="radio-row">
+                  <label><input type="radio" name="attendance" value="Có, tôi sẽ tham dự" checked /> Có, tôi sẽ tham dự</label>
+                  <label><input type="radio" name="attendance" value="Tôi bận, rất tiếc không thể tham dự" /> Tôi bận, rất tiếc không thể tham dự</label>
+                </div>
+              </label>
+
+              <label>
+                <span>Số lượng người tham dự</span>
+                <select id="attendeeCount">
+                  <option>1 người</option><option>2 người</option><option>3 người</option><option>4 người</option><option>5 người</option>
+                  <option>6 người</option><option>7 người</option><option>8 người</option><option>9 người</option><option>10 người</option>
+                </select>
+              </label>
+
+              <label>
+                <span>Bạn là khách mới của ai?</span>
+                <div class="radio-row">
+                  <label><input type="radio" name="side" value="Nhà trai" checked /> Nhà trai</label>
+                  <label><input type="radio" name="side" value="Nhà gái" /> Nhà gái</label>
+                </div>
+              </label>
+
+              <button class="primary-btn" type="submit">Gửi xác nhận</button>
+            </form>
+            <p class="status" id="rsvpStatus">Chưa có xác nhận nào được gửi.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gift" id="gift" data-section="gift">
+      <div class="section-head compact">
+        <h2>WEDDING GIFT</h2>
+      </div>
+      <div class="gift-card-panel">
+        <button class="gift-box" id="giftBoxBtn" type="button" aria-label="Mở mã QR quà mừng">
+          <img class="gift-box-media" src="assets/gift.gif" alt="Hộp quà" />
+        </button>
+        <p class="gift-hint">Sự hiện diện của Quý khách là niềm vinh hạnh lớn đối với gia đình chúng tôi. Quý khách ở xa muốn gửi chút quà mừng tới hai vợ chồng có thể chạm vào hộp quà bên trên, gia đình rất cám ơn</p>
+      </div>
+    </section>
+
+    <section class="section album" id="album" data-section="album">
+      <div class="album-shell">
+        <div class="album-head" aria-label="Album of Love">
+          <span class="album-word album-word-left">ALBUM</span>
+          <span class="album-word album-word-mid">of</span>
+          <span class="album-word album-word-right">LOVE</span>
+        </div>
+
+        <div class="album-stage">
+          <button class="gallery-btn album-nav album-nav-prev" id="galleryPrev" type="button" aria-label="Xem ảnh trước">‹</button>
+          <div class="album-main" id="albumMain" aria-label="Ảnh album đang chọn">
+            <div class="album-main-art" id="albumMainArt" aria-hidden="true"></div>
+          </div>
+          <button class="gallery-btn album-nav album-nav-next" id="galleryNext" type="button" aria-label="Xem ảnh sau">›</button>
+        </div>
+
+        <div class="album-thumbs">
+          <div class="gallery-track" id="galleryTrack" aria-label="Album cưới">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section blessings" id="blessings" data-section="blessings">
+      <div class="section-head compact">
+        <p class="eyebrow">LỜI CHÚC</p>
+        <h2>Gửi tặng cô dâu chú rể</h2>
+      </div>
+      <div class="blessing-list" id="blessingList"></div>
+
+      <form class="blessing-form" id="blessingForm">
+        <input id="blessingName" type="text" placeholder="Họ tên" />
+        <textarea id="blessingMessage" rows="3" placeholder="Nhập lời chúc"></textarea>
+        <button class="primary-btn" type="submit">Gửi lời chúc</button>
+      </form>
+    </section>
+
+    <section class="section thanks" id="thanks" data-section="thanks">
+      <div class="thanks-shell">
+        <div class="thanks-card">
+          <div class="thanks-copy">
+            <h2 class="thanks-names"><span class="thanks-name-top">Trung Hậu</span><span class="thanks-name-bottom">Thị Ngọc</span></h2>
+            <p class="thanks-message">Sự hiện diện của Quý khách là niềm vinh hạnh lớn của gia đình chúng tôi.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal-card" id="modalCard" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Đóng popup">×</button>
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <div class="floating-actions" aria-label="Tác vụ nhanh">
+    <button class="float-btn heart-btn" id="heartBtn" type="button" aria-label="Bắn tim">
+      <span class="heart-icon" aria-hidden="true">❤</span>
+    </button>
+    <button class="float-btn music-disc is-playing" id="musicBtn" type="button" aria-label="Bật hoặc tắt nhạc nền" aria-pressed="true">
+      <span class="disc-face" aria-hidden="true">
+        <span class="disc-center"></span>
+      </span>
+    </button>
+  </div>
+
+  <audio id="bgMusic" loop preload="auto" hidden autoplay></audio>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
