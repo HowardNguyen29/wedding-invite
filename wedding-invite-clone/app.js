@@ -567,28 +567,35 @@ async function loadFirstAvailableImage(sources) {
 }
 
 async function loadDefaultAssets() {
-  const heroSource = await loadFirstAvailableImage(assetDefaults.hero);
+  const [heroSource, announcementSource, countdownSource, storyTopSource, storyBottomSource, rsvpSource, albumSources] = await Promise.all([
+    loadFirstAvailableImage(assetDefaults.hero),
+    loadFirstAvailableImage(assetDefaults.announcement),
+    loadFirstAvailableImage(assetDefaults.countdown),
+    loadFirstAvailableImage(assetDefaults.storyTop),
+    loadFirstAvailableImage(assetDefaults.storyBottom),
+    loadFirstAvailableImage(assetDefaults.rsvp),
+    Promise.all(albumAssetCandidates.map((candidateGroup) => loadFirstAvailableImage(candidateGroup))),
+  ]);
+
   if (heroSource && !localStorage.getItem(heroStorageKey)) {
     setHeroImage(heroSource, { silent: true });
   }
 
-  const slotNames = ['announcement', 'countdown', 'storyTop', 'storyBottom', 'rsvp'];
-  for (const slotName of slotNames) {
+  const defaultSourcesBySlot = {
+    announcement: announcementSource,
+    countdown: countdownSource,
+    storyTop: storyTopSource,
+    storyBottom: storyBottomSource,
+    rsvp: rsvpSource,
+  };
+
+  for (const [slotName, defaultSource] of Object.entries(defaultSourcesBySlot)) {
     const slot = sectionImageSlots[slotName];
     if (!slot?.storageKey) continue;
-    const hasStoredImage = Boolean(localStorage.getItem(slot.storageKey));
-    if (hasStoredImage) continue;
-
-    const defaultSource = await loadFirstAvailableImage(assetDefaults[slotName] || []);
+    if (localStorage.getItem(slot.storageKey)) continue;
     if (defaultSource) {
       setSectionImage(slotName, defaultSource, { silent: true });
     }
-  }
-
-  const albumSources = [];
-  for (const candidateGroup of albumAssetCandidates) {
-    const matched = await loadFirstAvailableImage(candidateGroup);
-    if (matched) albumSources.push(matched);
   }
 
   if (galleryTrack && albumSources.length > 0) {
@@ -1066,12 +1073,18 @@ window.addEventListener('keydown', (event) => {
   loadSavedSectionImage('storyTop');
   loadSavedSectionImage('storyBottom');
   loadSavedSectionImage('rsvp');
-  await loadDefaultAssets();
-  await initBlessings();
   initScrollMotion();
-  syncMusicButton();
-  startMusic();
   renderCalendar();
   renderGallery({ scrollIntoView: false });
+  syncMusicButton();
+  startMusic();
   updateCountdown();
+
+  void loadDefaultAssets().catch((error) => {
+    console.error('Failed to load default assets', error);
+  });
+
+  void initBlessings().catch((error) => {
+    console.error('Failed to load blessings', error);
+  });
 })();
