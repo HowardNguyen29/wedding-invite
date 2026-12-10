@@ -5,4 +5,4 @@ pages_build_output_dir = "wedding-invite-clone"
 [[d1_databases]]
 binding = "DB"
 database_name = "wedding_invite"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "237657a8-2cae-4b48-9eb5-352f9d238dd7"
