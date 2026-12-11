@@ -2445,3 +2445,32 @@ body.modal-open {
     line-height: 1.5;
   }
 }
+
+.blessing-suggestions {
+  display: grid;
+  gap: 8px;
+  margin-top: -4px;
+}
+
+.blessing-suggestion {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid #d8e6c8;
+  border-radius: 999px;
+  background: #fbfcf7;
+  color: #29411f;
+  font: inherit;
+  text-align: left;
+  line-height: 1.35;
+  cursor: pointer;
+  transition: transform 180ms ease, background 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.blessing-suggestion:hover,
+.blessing-suggestion:focus-visible {
+  transform: translateY(-1px);
+  background: #f4f9ee;
+  border-color: #bfd5a6;
+  box-shadow: 0 8px 18px rgba(144, 170, 120, 0.12);
+  outline: none;
+}
