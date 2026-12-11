@@ -247,6 +247,13 @@ function showToast(message) {
   showToast.timer = setTimeout(() => toast.classList.remove('show'), 2200);
 }
 
+function isValidGuestName(value) {
+  const name = String(value ?? '').trim().replace(/\s+/g, ' ');
+  if (!name) return false;
+  if (name.length < 2 || name.length > 50) return false;
+  return /^[\p{L}][\p{L}\p{M}.'\- ]*$/u.test(name);
+}
+
 function buildCalendarHeartStamp() {
   return `
     <svg class="event-heart" viewBox="0 0 64 54" aria-hidden="true" focusable="false">
@@ -836,10 +843,10 @@ function updateCountdown() {
 }
 
 async function addBlessing(name, message, options = {}) {
-  const blessing = normalizeBlessing({ name, message }) || {
-    name: 'Khách mời',
-    message: 'Chúc hai bạn hạnh phúc trăm năm!',
-  };
+  const blessing = normalizeBlessing({ name, message });
+  if (!blessing) {
+    throw new Error('INVALID_BLESSING');
+  }
   blessing.createdAt = blessing.createdAt ?? Date.now();
 
   if (options.persist !== false) {
@@ -996,7 +1003,17 @@ document.getElementById('rsvpForm')?.addEventListener('submit', (event) => {
     return;
   }
 
-  const name = document.getElementById('guestName')?.value.trim() || 'Khách mời';
+  const nameInput = document.getElementById('guestName');
+  const rawName = nameInput?.value ?? '';
+  const name = rawName.trim().replace(/\s+/g, ' ');
+  if (!isValidGuestName(name)) {
+    rsvpStatus.textContent = 'Vui lòng nhập tên hợp lệ.';
+    showToast(name ? 'Tên không phù hợp, vui lòng nhập lại.' : 'Vui lòng nhập tên của bạn.');
+    nameInput?.focus();
+    nameInput?.select?.();
+    return;
+  }
+
   const countValue = Number(document.getElementById('attendeeCount')?.value || 1);
   const count = Number.isFinite(countValue) && countValue > 0 ? countValue : 1;
   const attendance = document.querySelector('input[name="attendance"]:checked')?.value || 'Có, tôi sẽ tham dự';
@@ -1027,8 +1044,25 @@ document.getElementById('rsvpForm')?.addEventListener('submit', (event) => {
 
 document.getElementById('blessingForm')?.addEventListener('submit', async (event) => {
   event.preventDefault();
-  const name = document.getElementById('blessingName')?.value.trim() || 'Khách mời';
-  const message = document.getElementById('blessingMessage')?.value.trim() || 'Chúc hai bạn hạnh phúc trăm năm!';
+
+  const nameInput = document.getElementById('blessingName');
+  const messageInput = document.getElementById('blessingMessage');
+  const name = nameInput?.value.trim().replace(/\s+/g, ' ') || '';
+  const message = messageInput?.value.trim() || '';
+
+  if (!isValidGuestName(name)) {
+    showToast(name ? 'Tên không phù hợp, vui lòng nhập lại.' : 'Vui lòng nhập tên của bạn.');
+    nameInput?.focus();
+    nameInput?.select?.();
+    return;
+  }
+
+  if (!message) {
+    showToast('Mời quý khách nhập lời chúc cho cô dâu chú rể');
+    messageInput?.focus();
+    return;
+  }
+
   try {
     await addBlessing(name, message);
     showToast('Đã gửi lời chúc.');
@@ -1118,3 +1152,14 @@ window.addEventListener('keydown', (event) => {
 
   scheduleDeferredAssets();
 })();
+
+const blessingSuggestionButtons = document.querySelectorAll('[data-blessing-suggestion]');
+const blessingMessageInput = document.getElementById('blessingMessage');
+blessingSuggestionButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+    const suggestion = button.getAttribute('data-blessing-suggestion') || '';
+    if (!blessingMessageInput) return;
+    blessingMessageInput.value = suggestion;
+    blessingMessageInput.focus();
+  });
+});
