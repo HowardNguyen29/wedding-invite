@@ -141,7 +141,7 @@ const mapTargets = {
     directionsUrl: 'https://www.google.com/maps/search/?api=1&query=212%2F115%20%C4%90T5%2C%20%E1%BA%A5p%205%2C%20x%C3%A3%20%C4%90%C3%B4ng%20Th%E1%BA%A1nh%2C%20huy%E1%BB%87n%20H%C3%B3c%20M%C3%B4n%2C%20TP.HCM',
   },
   'nha-trai': {
-    title: 'Nhà trai',
+    title: 'Nhà hàng tiệc cưới Luxury Palace',
     address: '171 Nguyễn Thái Sơn, phường Hạnh Thông, TP. HCM',
     embedUrl: 'https://www.google.com/maps?q=171%20Nguy%E1%BB%85n%20Th%C3%A1i%20S%C6%A1n%2C%20ph%C6%B0%E1%BB%9Dng%20H%E1%BA%A1nh%20Th%C3%B4ng%2C%20TP.%20HCM&z=18&iwloc=addr&output=embed',
     directionsUrl: 'https://www.google.com/maps/search/?api=1&query=171%20Nguy%E1%BB%85n%20Th%C3%A1i%20S%C6%A1n%2C%20ph%C6%B0%E1%BB%9Dng%20H%E1%BA%A1nh%20Th%C3%B4ng%2C%20TP.%20HCM',
@@ -195,7 +195,7 @@ function buildMapModal(targetKey) {
   if (!target) return;
 
   openModal(`
-    <div class="map-layout">
+    <div class="map-layout map-modal">
       <div>
         <h3 class="modal-title" id="modalTitle">Xem chỉ đường</h3>
         <p class="modal-subtitle">${target.title} • ${target.address}</p>
@@ -211,13 +211,8 @@ function buildMapModal(targetKey) {
           <strong>${target.title}</strong>
           <p>${target.address}</p>
         </div>
-        <div class="info">
-          <strong>Gợi ý</strong>
-          <p>Bản đồ đã mở sẵn vị trí tổ chức. Bạn có thể phóng to, thu nhỏ hoặc mở Google Maps bên ngoài.</p>
-        </div>
         <div class="map-actions">
           <a class="modal-link" href="${target.directionsUrl}" target="_blank" rel="noreferrer">Mở Google Maps</a>
-          <button class="modal-button" type="button" data-modal-close>Đóng</button>
         </div>
       </div>
     </div>

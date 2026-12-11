@@ -2066,6 +2066,7 @@ body {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+  justify-content: center;
 }
 
 .modal-link,
@@ -2084,9 +2085,18 @@ body {
   text-decoration: none;
 }
 
+.map-actions .modal-link {
+  min-width: 180px;
+  justify-content: center;
+}
+
 .modal-button {
   background: #f3f3f6;
   color: #191919;
+}
+
+.map-meta {
+  align-content: center;
 }
 
 .qr-card {
@@ -2415,7 +2425,17 @@ body.modal-open {
   .album-thumbs .photo-card p { padding: 8px 8px 10px; font-size: 12px; }
   .modal-content { padding: 20px 16px 18px; }
   .modal-card { border-radius: 24px; }
+  .modal-card {
+    width: min(92vw, 720px);
+    max-height: min(84vh, 720px);
+  }
   .map-layout { grid-template-columns: 1fr; }
+  .map-layout { gap: 14px; }
+  .map-meta { gap: 10px; }
+  .map-meta .info { padding: 14px 16px; }
+  .map-meta .info strong { font-size: 16px; }
+  .map-meta .info p { margin: 0; }
+  .map-actions .modal-link { min-width: 164px; }
   .map-frame { aspect-ratio: 1.1 / 1; }
   .blessing-item {
     align-items: flex-start;
