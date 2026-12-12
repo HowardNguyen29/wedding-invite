@@ -151,26 +151,26 @@ const giftTargets = {
   bride: {
     badge: 'WEDDING GIFT',
     title: 'Team Nhà gái',
-    subtitle: 'Góc nhỏ dành cho Nhà gái',
+    subtitle: 'Góc nhỏ dành cho team Nhà gái',
     note: 'Thông tin gửi quà mừng đến cô dâu 💗',
     qrSrc: './assets/cd-qr.webp',
     qrSeed: 3,
-    bankName: 'Vietcombank (VCB)',
-    bankBranch: 'PGD Hoàng Văn Thụ',
-    accountName: 'LE HOANG',
-    accountNumber: '0921000720192',
+    bankName: 'Techcombank (TCB)',
+    bankBranch: 'Chi nhánh Hốc Môn',
+    accountName: 'LE THI NGOC',
+    accountNumber: 'xxxx xxxx xxxx 1234',
   },
   groom: {
     badge: 'WEDDING GIFT',
     title: 'Team Nhà trai',
-    subtitle: 'Góc nhỏ dành cho Nhà trai',
+    subtitle: 'Góc nhỏ dành cho team Nhà trai',
     note: 'Thông tin gửi quà mừng đến chú rể 💗',
     qrSrc: './assets/cr-qr.webp',
     qrSeed: 11,
-    bankName: 'Vietcombank (VCB)',
-    bankBranch: 'PGD Hóc Môn',
+    bankName: 'Techcombank (TCB)',
+    bankBranch: 'Chi nhánh Đỗ Xuân Hợp',
     accountName: 'NGUYEN TRUNG HAU',
-    accountNumber: '0921000720193',
+    accountNumber: '1907 5338 4060 11',
   },
 };
 
@@ -247,22 +247,23 @@ function buildMapModal(targetKey) {
 
 function buildGiftChooserModal() {
   openModal(`
-    <div class="gift-chooser-modal">
-      <div class="gift-badge">WEDDING GIFT</div>
-      <h3 class="gift-modal-title" id="modalTitle">Bạn là người thân của ai?</h3>
-      <p class="gift-modal-subtitle">Chọn đúng team để mở thông tin quà mừng tương ứng nhé.</p>
-
-      <div class="gift-chooser-grid" role="group" aria-label="Chọn phía gia đình">
-        <button class="gift-chooser-card" type="button" data-gift-target="bride">
-          <span class="gift-chooser-icon" aria-hidden="true">👰</span>
-          <strong>Cô dâu</strong>
-          <span>Quà mừng dành cho nhà gái</span>
+    <div class="gift-choice-layout">
+      <div class="qr-intro gift-choice-intro">
+        <p class="qr-eyebrow">Wedding gift</p>
+        <h3 class="modal-title" id="modalTitle">Quý khách là team Nhà trai hay team Nhà gái?</h3>
+        <p class="modal-subtitle">Cùng chọn team để gửi quà mừng đến cô dâu chú rể nhé 🤵👰!</p>
+      </div>
+      <div class="gift-choice-grid" role="group" aria-label="Chọn phía gia đình">
+        <button class="gift-choice-card" type="button" data-gift-target="bride">
+          <span class="gift-choice-tag">Cô dâu</span>
+          <strong class="gift-choice-title">👰 Team Nhà gái</strong>
+          <span class="gift-choice-note">Gửi yêu thương đúng địa chỉ nhà cô dâu 💌.</span>
         </button>
 
-        <button class="gift-chooser-card" type="button" data-gift-target="groom">
-          <span class="gift-chooser-icon" aria-hidden="true">🤵</span>
-          <strong>Chú rể</strong>
-          <span>Quà mừng dành cho nhà trai</span>
+        <button class="gift-choice-card" type="button" data-gift-target="groom">
+          <span class="gift-choice-tag">Chú rể</span>
+          <strong class="gift-choice-title">🤵 Team Nhà trai</strong>
+          <span class="gift-choice-note">Gửi yêu thương đúng địa chỉ nhà chú rể 💌.</span>
         </button>
       </div>
     </div>
@@ -276,7 +277,6 @@ function buildGiftQrModal(targetKey) {
   openModal(`
     <div class="gift-qr-modal">
       <div class="gift-badge">${target.badge}</div>
-      <h3 class="gift-modal-title" id="modalTitle">${target.title}</h3>
       <p class="gift-modal-subtitle">${target.subtitle}</p>
 
       <div class="gift-qr-panel">

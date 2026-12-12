@@ -567,7 +567,7 @@ body {
 
 .lunar {
   margin: 8px 0 0;
-  font-size: 17px;
+  font-size: 15px;
   color: #505055;
 }
 
@@ -1280,7 +1280,7 @@ body {
 
 .ghost-btn {
   background: #f4f2f1;
-  color: #191919;
+  color: var(--wine-deep);
 }
 
 .status {
@@ -2128,7 +2128,7 @@ body {
   justify-content: center;
   padding: 6px 14px;
   border-radius: 999px;
-  background: rgba(123, 19, 25, 0.08);
+  background: rgba(123, 19, 25, 0.10);
   color: var(--wine);
   font-size: 12px;
   font-weight: 700;
@@ -2218,7 +2218,7 @@ body {
   justify-content: center;
   padding: 7px 16px;
   border-radius: 999px;
-  background: rgba(123, 19, 25, 0.08);
+  background: rgba(123, 19, 25, 0.10);
   color: var(--wine);
   font-size: 12px;
   font-weight: 700;
@@ -2239,7 +2239,7 @@ body {
   margin: -2px 0 0;
   max-width: 560px;
   color: var(--muted);
-  font-size: 17px;
+  font-size: 15px;
 }
 
 .gift-chooser-grid {
@@ -2295,7 +2295,7 @@ body {
   justify-items: center;
   padding: 18px 18px 20px;
   border-radius: 30px;
-  background: linear-gradient(180deg, #fffdf8 0%, #f7f3eb 100%);
+  background: linear-gradient(180deg, #fffdfd 0%, #f9f2f2 100%);
   box-shadow: 0 20px 44px rgba(0, 0, 0, 0.08);
 }
 
@@ -2326,11 +2326,11 @@ body {
 
 .gift-qr-fallback .qr-cell {
   border-radius: 4px;
-  background: rgba(25, 31, 25, 0.12);
+  background: rgba(123, 19, 25, 0.14);
 }
 
 .gift-qr-fallback .qr-cell.on {
-  background: #111316;
+  background: var(--wine);
 }
 
 .gift-qr-image {
@@ -2340,19 +2340,19 @@ body {
 
 .gift-bank-name {
   margin-top: 2px;
-  color: #3f5a39;
+  color: var(--wine-deep);
   font-size: clamp(18px, 2.2vw, 24px);
   font-weight: 700;
 }
 
 .gift-bank-branch {
-  color: #3f6838;
-  font-size: 17px;
+  color: var(--wine);
+  font-size: 15px;
   line-height: 1.2;
 }
 
 .gift-account-name {
-  color: #173319;
+  color: var(--wine-deep);
   font-size: clamp(18px, 2vw, 22px);
   font-weight: 800;
   letter-spacing: 0.04em;
@@ -2365,9 +2365,9 @@ body {
   min-width: min(100%, 320px);
   padding: 14px 18px;
   border-radius: 16px;
-  border: 1px solid #d7e4c6;
-  background: linear-gradient(180deg, #eef8e9 0%, #e7f2dd 100%);
-  color: #3e6031;
+  border: 1px solid rgba(123, 19, 25, 0.18);
+  background: linear-gradient(180deg, #faf0f0 0%, #f2e2e2 100%);
+  color: var(--wine-deep);
   font-size: clamp(18px, 2.2vw, 24px);
   font-weight: 800;
   letter-spacing: 0.15em;
@@ -2378,7 +2378,7 @@ body {
   margin: 4px 0 0;
   max-width: 520px;
   color: var(--muted);
-  line-height: 1.6;
+  line-height: 1.55;
 }
 
 .gift-qr-actions {
@@ -2386,12 +2386,12 @@ body {
   flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
-  margin-top: 2px;
+  margin-top: 4px;
 }
 
 .gift-back-btn {
-  background: #f1f1f5;
-  color: #191919;
+  background: #f4ecec;
+  color: var(--wine-deep);
 }
 
 .map-layout {
@@ -2460,7 +2460,7 @@ body {
 
 .modal-button {
   background: #f3f3f6;
-  color: #191919;
+  color: var(--wine-deep);
 }
 
 .map-meta {
@@ -2721,7 +2721,7 @@ body.modal-open {
   .bride { right: 4%; width: 46%; }
   .invite-text { right: 18px; width: 250px; }
   .invite-text h1 { font-size: 24px; }
-  .time { font-size: 17px; }
+  .time { font-size: 15px; }
   .date { font-size: 16px; }
   .script-rail { font-size: 22px; gap: 2px; }
   .eyebrow { font-size: 24px; }
@@ -2831,11 +2831,16 @@ body.modal-open {
   }
   .gift-chooser-grid { grid-template-columns: 1fr; }
   .gift-chooser-card { padding: 20px 16px 18px; }
-  .gift-modal-subtitle { font-size: 15px; }
-  .gift-qr-panel { padding: 16px 14px 18px; border-radius: 24px; }
-  .gift-qr-frame { width: min(86vw, 300px); }
-  .gift-bank-branch { font-size: 15px; }
-  .gift-account-box { letter-spacing: 0.12em; min-width: min(100%, 280px); }
+  .gift-modal-subtitle { font-size: 14px; }
+  .gift-qr-panel { padding: 14px 12px 16px; border-radius: 24px; gap: 8px; }
+  .gift-qr-frame { width: min(82vw, 278px); }
+  .gift-bank-name { font-size: 16px; }
+  .gift-bank-branch { font-size: 14px; }
+  .gift-account-name { font-size: 16px; }
+  .gift-account-box { letter-spacing: 0.10em; min-width: min(100%, 260px); padding: 12px 16px; font-size: 18px; }
+  .gift-qr-actions { position: sticky; bottom: 0; padding: 10px 0 4px; margin-top: 2px; background: linear-gradient(180deg, rgba(249,242,242,0) 0%, rgba(249,242,242,.9) 28%, #f9f2f2 100%); z-index: 2; }
+  .gift-qr-actions .modal-link,
+  .gift-qr-actions .modal-button { min-width: 104px; }
   .gift-choice-grid {
     gap: 10px;
   }
