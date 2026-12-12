@@ -102,7 +102,7 @@ const sectionImageSlots = {
     element: countdownArt,
     storageKey: 'wedding-invite-countdown-photo',
     overlay: 'linear-gradient(180deg, rgba(255,255,255,.56) 0%, rgba(255,255,255,.22) 18%, rgba(255,255,255,0) 46%)',
-    position: 'center 55%',
+    position: 'center 95%',
   },
   storyTop: {
     element: storyPhotoTop,
