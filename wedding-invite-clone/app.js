@@ -114,8 +114,8 @@ const sectionImageSlots = {
     element: storyPhotoBottom,
     storageKey: 'wedding-invite-story-photo-bottom',
     overlay: 'linear-gradient(180deg, rgba(255,255,255,.08) 0%, rgba(255,255,255,.02) 100%)',
-    size: '108%',
-    position: 'center 58%',
+    size: '135%',
+    position: 'center 74%',
   },
   announcement: {
     element: announcementPhoto,
