@@ -149,14 +149,14 @@ const mapTargets = {
 
 const giftTargets = {
   bride: {
-    title: 'Cô dâu',
-    subtitle: 'Dành cho người thân của cô dâu',
-    note: 'Quét mã này để xem thông tin quà mừng dành cho phía cô dâu.',
+    title: '👰 Team Nhà gái',
+    subtitle: 'Góc nhỏ dành cho Nhà gái',
+    note: 'Thông tin gửi quà mừng đến cô dâu 💗',
   },
   groom: {
-    title: 'Chú rể',
-    subtitle: 'Dành cho người thân của chú rể',
-    note: 'Quét mã này để xem thông tin quà mừng dành cho phía chú rể.',
+    title: '🤵 Team Nhà trai',
+    subtitle: 'Góc nhỏ dành cho Nhà trai',
+    note: 'Thông tin gửi quà mừng đến chú rể 💗',
   },
 };
 
@@ -235,21 +235,21 @@ function buildGiftChooserModal() {
   openModal(`
     <div class="gift-choice-layout">
       <div class="qr-intro gift-choice-intro">
-        <p class="qr-eyebrow">Quà mừng</p>
-        <h3 class="modal-title" id="modalTitle">Bạn là người thân của ai?</h3>
-        <p class="modal-subtitle">Chọn đúng phía để hiển thị mã QR quà mừng tương ứng.</p>
+        <p class="qr-eyebrow">Wedding gift</p>
+        <h3 class="modal-title" id="modalTitle">Quý khách là team Nhà trai hay team Nhà gái?</h3>
+        <p class="modal-subtitle">Cùng chọn team để gửi quà mừng đến cô dâu chú rể nhé 🤵👰!</p>
       </div>
       <div class="gift-choice-grid" role="group" aria-label="Chọn phía gia đình">
         <button class="gift-choice-card" type="button" data-gift-target="bride">
           <span class="gift-choice-tag">Cô dâu</span>
-          <strong class="gift-choice-title">Phía nhà gái</strong>
-          <span class="gift-choice-note">Xem QR dành cho người thân của cô dâu.</span>
+          <strong class="gift-choice-title">👰 Team Nhà gái</strong>
+          <span class="gift-choice-note">Gửi yêu thương đúng địa chỉ nhà cô dâu 💌.</span>
         </button>
 
         <button class="gift-choice-card" type="button" data-gift-target="groom">
           <span class="gift-choice-tag">Chú rể</span>
-          <strong class="gift-choice-title">Phía nhà trai</strong>
-          <span class="gift-choice-note">Xem QR dành cho người thân của chú rể.</span>
+          <strong class="gift-choice-title">🤵 Team Nhà trai</strong>
+          <span class="gift-choice-note">Gửi yêu thương đúng địa chỉ nhà chú rể 💌.</span>
         </button>
       </div>
     </div>
@@ -263,7 +263,7 @@ function buildGiftQrModal(targetKey) {
   openModal(`
     <div class="qr-layout gift-qr-layout">
       <div class="qr-intro">
-        <p class="qr-eyebrow">Quà mừng</p>
+        <p class="qr-eyebrow">Wedding gift</p>
         <h3 class="modal-title" id="modalTitle">${target.title}</h3>
         <p class="modal-subtitle">${target.subtitle}</p>
       </div>
@@ -272,7 +272,7 @@ function buildGiftQrModal(targetKey) {
         <p class="qr-caption">${target.note}</p>
       </div>
       <div class="qr-actions gift-qr-actions">
-        <button class="modal-button" type="button" data-gift-back>Chọn lại</button>
+        <button class="modal-button" type="button" data-gift-back>Quay lại</button>
         <button class="modal-link" type="button" data-modal-close>Đóng</button>
       </div>
     </div>
