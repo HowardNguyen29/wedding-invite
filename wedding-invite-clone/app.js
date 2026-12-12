@@ -250,7 +250,7 @@ function buildGiftChooserModal() {
     <div class="gift-choice-layout">
       <div class="qr-intro gift-choice-intro">
         <p class="qr-eyebrow">Wedding gift</p>
-        <h3 class="modal-title" id="modalTitle">Quý khách là team Nhà trai hay team Nhà gái?</h3>
+        <h3 class="modal-title" id="modalTitle">Quý khách về team nào nè?</h3>
         <p class="modal-subtitle">Cùng chọn team để gửi quà mừng đến cô dâu chú rể nhé 🤵👰!</p>
       </div>
       <div class="gift-choice-grid" role="group" aria-label="Chọn phía gia đình">
