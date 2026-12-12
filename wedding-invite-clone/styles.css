@@ -695,35 +695,43 @@ body {
 .story-intro-copy {
   position: relative;
   z-index: 1;
-  max-width: 500px;
+  max-width: 560px;
   display: grid;
-  gap: 8px;
+  gap: 4px;
   text-align: center;
   color: #222228;
 }
 
-.story-intro-eyebrow {
-  margin: 0;
-  color: var(--wine);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-}
-
-.story-intro-title {
+.story-intro-line {
   margin: 0;
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(28px, 4vw, 38px);
-  font-weight: 500;
   color: var(--wine);
+  text-align: center;
 }
 
-.story-intro-text {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.7;
-  color: #5a5a62;
+.story-intro-line-main {
+  font-size: clamp(28px, 4.2vw, 40px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.15;
+}
+
+.story-intro-line-divider {
+  font-size: clamp(42px, 6vw, 66px);
+  font-weight: 500;
+  line-height: 0.8;
+  margin-top: -4px;
+}
+
+.story-intro-line-sub {
+  max-width: 520px;
+  margin: 0 auto;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(15px, 1.8vw, 18px);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--wine);
 }
 
 .story-photo {
@@ -2460,9 +2468,10 @@ body.modal-open {
   .timer.timer-story strong { font-size: 24px; }
   .timer.timer-story span { font-size: 12px; }
   .story-panel { min-height: 720px; padding: 20px 14px 18px; border-radius: 28px; gap: 14px; }
-  .story-intro-copy { gap: 6px; }
-  .story-intro-title { font-size: 24px; }
-  .story-intro-text { font-size: 12px; line-height: 1.6; }
+  .story-intro-copy { gap: 2px; }
+  .story-intro-line-main { font-size: 21px; letter-spacing: 0.06em; }
+  .story-intro-line-divider { font-size: 48px; }
+  .story-intro-line-sub { font-size: 12px; line-height: 1.55; }
   .story-photo { width: min(100%, 340px); height: 360px; border-radius: 24px; }
   .story-card-caption { left: 16px; bottom: 14px; gap: 2px; }
   .story-card-role { font-size: 11px; }
