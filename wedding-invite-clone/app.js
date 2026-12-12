@@ -290,11 +290,6 @@ function buildGiftQrModal(targetKey) {
         <div class="gift-account-name">${target.accountName}</div>
         <div class="gift-account-box">${target.accountNumber}</div>
         <p class="gift-qr-note">${target.note}</p>
-
-        <div class="gift-qr-actions">
-          <button class="modal-button gift-back-btn" type="button" data-gift-back>Quay lại</button>
-          <button class="modal-link" type="button" data-modal-close>Đóng</button>
-        </div>
       </div>
     </div>
   `);
