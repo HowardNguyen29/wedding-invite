@@ -84,8 +84,8 @@ const assetDefaults = {
   hero: ['./assets/1.webp', './assets/1.webp', './assets/1.webp', './assets/1.webp'],
   announcement: ['./assets/2.webp', './assets/2.webp', './assets/2.webp', './assets/2.webp'],
   countdown: ['./assets/3.webp', './assets/3.webp', './assets/3.webp', './assets/3.webp'],
-  storyTop: ['./assets/4.webp', './assets/4.webp', './assets/4.webp', './assets/4.webp'],
-  storyBottom: ['./assets/5.webp', './assets/5.webp', './assets/5.webp', './assets/5.webp'],
+  storyTop: ['./assets/cr.webp', './assets/cr.JPG', './assets/cr.jpg', './assets/4.webp', './assets/4.webp'],
+  storyBottom: ['./assets/cd.webp', './assets/cd.JPG', './assets/cd.jpg', './assets/5.webp', './assets/5.webp'],
   rsvp: ['./assets/6.webp', './assets/6.webp', './assets/6.webp', './assets/6.webp'],
 };
 const albumAssetCandidates = Array.from({ length: 12 }, (_, index) => {
@@ -108,14 +108,13 @@ const sectionImageSlots = {
     element: storyPhotoTop,
     storageKey: 'wedding-invite-story-photo-top',
     overlay: 'linear-gradient(180deg, rgba(255,255,255,.12) 0%, rgba(255,255,255,.03) 100%)',
-    position: 'center top',
+    position: 'center center',
   },
   storyBottom: {
     element: storyPhotoBottom,
     storageKey: 'wedding-invite-story-photo-bottom',
     overlay: 'linear-gradient(180deg, rgba(255,255,255,.08) 0%, rgba(255,255,255,.02) 100%)',
-    size: '135%',
-    position: 'center 74%',
+    position: 'center center',
   },
   announcement: {
     element: announcementPhoto,
