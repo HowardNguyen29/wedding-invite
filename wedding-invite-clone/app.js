@@ -149,14 +149,28 @@ const mapTargets = {
 
 const giftTargets = {
   bride: {
-    title: '👰 Team Nhà gái',
+    badge: 'WEDDING GIFT',
+    title: 'Team Nhà gái',
     subtitle: 'Góc nhỏ dành cho Nhà gái',
     note: 'Thông tin gửi quà mừng đến cô dâu 💗',
+    qrSrc: './assets/cd-qr.webp',
+    qrSeed: 3,
+    bankName: 'Vietcombank (VCB)',
+    bankBranch: 'PGD Hoàng Văn Thụ',
+    accountName: 'LE HOANG',
+    accountNumber: '0921000720192',
   },
   groom: {
-    title: '🤵 Team Nhà trai',
+    badge: 'WEDDING GIFT',
+    title: 'Team Nhà trai',
     subtitle: 'Góc nhỏ dành cho Nhà trai',
     note: 'Thông tin gửi quà mừng đến chú rể 💗',
+    qrSrc: './assets/cr-qr.webp',
+    qrSeed: 11,
+    bankName: 'Vietcombank (VCB)',
+    bankBranch: 'PGD Hóc Môn',
+    accountName: 'NGUYEN TRUNG HAU',
+    accountNumber: '0921000720193',
   },
 };
 
@@ -233,23 +247,22 @@ function buildMapModal(targetKey) {
 
 function buildGiftChooserModal() {
   openModal(`
-    <div class="gift-choice-layout">
-      <div class="qr-intro gift-choice-intro">
-        <p class="qr-eyebrow">Wedding gift</p>
-        <h3 class="modal-title" id="modalTitle">Quý khách là team Nhà trai hay team Nhà gái?</h3>
-        <p class="modal-subtitle">Cùng chọn team để gửi quà mừng đến cô dâu chú rể nhé 🤵👰!</p>
-      </div>
-      <div class="gift-choice-grid" role="group" aria-label="Chọn phía gia đình">
-        <button class="gift-choice-card" type="button" data-gift-target="bride">
-          <span class="gift-choice-tag">Cô dâu</span>
-          <strong class="gift-choice-title">👰 Team Nhà gái</strong>
-          <span class="gift-choice-note">Gửi yêu thương đúng địa chỉ nhà cô dâu 💌.</span>
+    <div class="gift-chooser-modal">
+      <div class="gift-badge">WEDDING GIFT</div>
+      <h3 class="gift-modal-title" id="modalTitle">Bạn là người thân của ai?</h3>
+      <p class="gift-modal-subtitle">Chọn đúng team để mở thông tin quà mừng tương ứng nhé.</p>
+
+      <div class="gift-chooser-grid" role="group" aria-label="Chọn phía gia đình">
+        <button class="gift-chooser-card" type="button" data-gift-target="bride">
+          <span class="gift-chooser-icon" aria-hidden="true">👰</span>
+          <strong>Cô dâu</strong>
+          <span>Quà mừng dành cho nhà gái</span>
         </button>
 
-        <button class="gift-choice-card" type="button" data-gift-target="groom">
-          <span class="gift-choice-tag">Chú rể</span>
-          <strong class="gift-choice-title">🤵 Team Nhà trai</strong>
-          <span class="gift-choice-note">Gửi yêu thương đúng địa chỉ nhà chú rể 💌.</span>
+        <button class="gift-chooser-card" type="button" data-gift-target="groom">
+          <span class="gift-chooser-icon" aria-hidden="true">🤵</span>
+          <strong>Chú rể</strong>
+          <span>Quà mừng dành cho nhà trai</span>
         </button>
       </div>
     </div>
@@ -261,19 +274,27 @@ function buildGiftQrModal(targetKey) {
   if (!target) return;
 
   openModal(`
-    <div class="qr-layout gift-qr-layout">
-      <div class="qr-intro">
-        <p class="qr-eyebrow">Wedding gift</p>
-        <h3 class="modal-title" id="modalTitle">${target.title}</h3>
-        <p class="modal-subtitle">${target.subtitle}</p>
-      </div>
-      <div class="qr-card gift-qr-card">
-        <div class="qr-placeholder gift-qr-placeholder" aria-label="Mã QR ${target.title}">${buildQrPattern(targetKey === 'bride' ? 3 : 11)}</div>
-        <p class="qr-caption">${target.note}</p>
-      </div>
-      <div class="qr-actions gift-qr-actions">
-        <button class="modal-button" type="button" data-gift-back>Quay lại</button>
-        <button class="modal-link" type="button" data-modal-close>Đóng</button>
+    <div class="gift-qr-modal">
+      <div class="gift-badge">${target.badge}</div>
+      <h3 class="gift-modal-title" id="modalTitle">${target.title}</h3>
+      <p class="gift-modal-subtitle">${target.subtitle}</p>
+
+      <div class="gift-qr-panel">
+        <div class="gift-qr-frame">
+          <div class="gift-qr-fallback" aria-hidden="true">${buildQrPattern(target.qrSeed)}</div>
+          <img class="gift-qr-image" src="${target.qrSrc}" alt="${target.title} QR" loading="lazy" decoding="async" onerror="this.hidden=true;" onload="this.previousElementSibling.hidden=true;" />
+        </div>
+
+        <div class="gift-bank-name">${target.bankName}</div>
+        <div class="gift-bank-branch">${target.bankBranch}</div>
+        <div class="gift-account-name">${target.accountName}</div>
+        <div class="gift-account-box">${target.accountNumber}</div>
+        <p class="gift-qr-note">${target.note}</p>
+
+        <div class="gift-qr-actions">
+          <button class="modal-button gift-back-btn" type="button" data-gift-back>Quay lại</button>
+          <button class="modal-link" type="button" data-modal-close>Đóng</button>
+        </div>
       </div>
     </div>
   `);
