@@ -147,7 +147,20 @@ const mapTargets = {
   },
 };
 
-function buildQrPattern() {
+const giftTargets = {
+  bride: {
+    title: 'Cô dâu',
+    subtitle: 'Dành cho người thân của cô dâu',
+    note: 'Quét mã này để xem thông tin quà mừng dành cho phía cô dâu.',
+  },
+  groom: {
+    title: 'Chú rể',
+    subtitle: 'Dành cho người thân của chú rể',
+    note: 'Quét mã này để xem thông tin quà mừng dành cho phía chú rể.',
+  },
+};
+
+function buildQrPattern(seed = 0) {
   const size = 14;
   const cells = [];
 
@@ -165,7 +178,7 @@ function buildQrPattern() {
         const center = r >= 2 && r <= 4 && c >= 2 && c <= 4;
         on = edge || center;
       } else {
-        on = ((row * 7 + col * 11) % 6 === 0) || ((row + col) % 5 === 0 && row % 2 === 0);
+        on = ((row * 7 + col * 11 + seed) % 6 === 0) || (((row + col + seed) % 5 === 0) && row % 2 === 0);
       }
 
       cells.push(`<span class="qr-cell ${on ? 'on' : ''}"></span>`);
@@ -218,17 +231,49 @@ function buildMapModal(targetKey) {
   `);
 }
 
-function buildGiftModal() {
+function buildGiftChooserModal() {
   openModal(`
-    <div class="qr-layout">
+    <div class="gift-choice-layout">
+      <div class="qr-intro gift-choice-intro">
+        <p class="qr-eyebrow">Quà mừng</p>
+        <h3 class="modal-title" id="modalTitle">Bạn là người thân của ai?</h3>
+        <p class="modal-subtitle">Chọn đúng phía để hiển thị mã QR quà mừng tương ứng.</p>
+      </div>
+      <div class="gift-choice-grid" role="group" aria-label="Chọn phía gia đình">
+        <button class="gift-choice-card" type="button" data-gift-target="bride">
+          <span class="gift-choice-tag">Cô dâu</span>
+          <strong class="gift-choice-title">Phía nhà gái</strong>
+          <span class="gift-choice-note">Xem QR dành cho người thân của cô dâu.</span>
+        </button>
+
+        <button class="gift-choice-card" type="button" data-gift-target="groom">
+          <span class="gift-choice-tag">Chú rể</span>
+          <strong class="gift-choice-title">Phía nhà trai</strong>
+          <span class="gift-choice-note">Xem QR dành cho người thân của chú rể.</span>
+        </button>
+      </div>
+    </div>
+  `);
+}
+
+function buildGiftQrModal(targetKey) {
+  const target = giftTargets[targetKey];
+  if (!target) return;
+
+  openModal(`
+    <div class="qr-layout gift-qr-layout">
       <div class="qr-intro">
         <p class="qr-eyebrow">Quà mừng</p>
-        <h3 class="modal-title" id="modalTitle">Cảm ơn bạn đã đến chung vui</h3>
-        <p class="modal-subtitle">Vợ chồng chúng mình chân thành cảm ơn tình cảm quý báu của Quý khách.</p>
+        <h3 class="modal-title" id="modalTitle">${target.title}</h3>
+        <p class="modal-subtitle">${target.subtitle}</p>
       </div>
-      <div class="qr-card">
-        <div class="qr-placeholder" aria-label="Mã QR placeholder">${buildQrPattern()}</div>
-        <p class="qr-caption">Quét mã QR để mở thông tin quà mừng.</p>
+      <div class="qr-card gift-qr-card">
+        <div class="qr-placeholder gift-qr-placeholder" aria-label="Mã QR ${target.title}">${buildQrPattern(targetKey === 'bride' ? 3 : 11)}</div>
+        <p class="qr-caption">${target.note}</p>
+      </div>
+      <div class="qr-actions gift-qr-actions">
+        <button class="modal-button" type="button" data-gift-back>Chọn lại</button>
+        <button class="modal-link" type="button" data-modal-close>Đóng</button>
       </div>
     </div>
   `);
@@ -979,7 +1024,25 @@ document.getElementById('galleryNext')?.addEventListener('click', () => {
 });
 
 giftBoxBtn?.addEventListener('click', () => {
-  buildGiftModal();
+  buildGiftChooserModal();
+});
+
+modalBackdrop?.addEventListener('click', (event) => {
+  const choiceButton = event.target.closest('[data-gift-target]');
+  if (choiceButton) {
+    const targetKey = choiceButton.getAttribute('data-gift-target');
+    buildGiftQrModal(targetKey);
+    return;
+  }
+
+  if (event.target.closest('[data-gift-back]')) {
+    buildGiftChooserModal();
+    return;
+  }
+
+  if (event.target.closest('[data-modal-close]')) {
+    closeModal();
+  }
 });
 
 document.querySelectorAll('[data-jump]').forEach((button) => {
